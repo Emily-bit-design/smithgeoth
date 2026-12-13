@@ -8,3 +8,5 @@
 ^Campus_Buildings_2026$
 ^doc$
 ^Meta$
+^.*\.Rproj$
+^\.Rproj\.user$
