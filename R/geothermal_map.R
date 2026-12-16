@@ -61,21 +61,23 @@ geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date
     }
   else {
       smith_pal <- colorFactor(
-        palette = R4,
-        domain = smith_geothermal_sf$color_by
+        palette = "Blues",
+        domain = NULL
       )
+      print("colorFactor worked")
       geothermal_map <- geothermal_map |> 
         addPolygons(data = smith_geothermal_sf,
-                  fillColor = ~smith_pal(color_by),
+                  fillColor = ~smith_pal(smith_geothermal_sf[color_by]),
                   color = "black",
                   fillOpacity = 0.5, weight = 1,
                   popup = ~paste0(smith_geothermal_sf$RefName, "\n",
                                   smith_geothermal_sf$spaces, "\n", 
                                   smith_geothermal_sf$system, "\n",
                                   smith_geothermal_sf$start, " - ", smith_geothermal_sf$end)) |>
+        print("addPolygons worked") |>
         addLegend(position = "bottomleft",
                   pal = smith_pal,
-                  values = smith_geothermal_sf$color_by,
+                  values = schedule_clean[color_by],
                   title = color_by)
   }
   geothermal_map
