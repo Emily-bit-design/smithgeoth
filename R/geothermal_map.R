@@ -5,11 +5,19 @@
 #' @returns An interactive map of the Smith College Geothermal Project
 #' @param end_date The date by which all mapped buildings will have their geothermal project done. Must be a date object or object that can be coerced to date. By default, 2026-09-03.
 #' @param include_na_end_date Logical. Whether to map buildings for which the end date is NA.
+#' @param buildings String or list. Buildings to include in the map. By default, all.
+#' @param color_by String. Variable to color code the map by. Must be a variable from the schedule_clean dataset. By default, no color coding applied.
 #' @examples
 #' \dontrun{
 #' geothermal_map()
 #' geothermal_map(end_date = "2026-02-27")
 #' geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
+#' # 'buildings' can be a string (see schedule_clean for building names)
+#' geothermal_map(buildings = "Campus Center")
+#' # 'buildings' can also be a list.
+#' geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Tyler"))
+#' # 'color_by' can be any variable from the schedule_clean dataset.
+#' geothermal_map(color_by = "code")
 #' }
 #' @export
 geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date = TRUE, buildings = NULL, color_by = "none") {
