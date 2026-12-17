@@ -31,6 +31,6 @@ A data frame with 144 rows and 12 columns:
 schedule_clean
 }
 \description{
-A cleaned version of data about the schedule of renovations for the Smith College Geothermal Project. The data include names of buildings, systems to be installed, dates of installation, duration, and more construction details.
+A cleaned version of data about the schedule of renovations for the Smith College Geothermal Project. The data include names of buildings, systems to be installed, dates of installation, duration, and more construction details. Incomplete, mainly includes central campus.
 }
 \keyword{datasets}

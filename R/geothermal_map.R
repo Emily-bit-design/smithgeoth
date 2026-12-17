@@ -18,7 +18,8 @@
 #' geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Tyler"))
 #' # 'color_by' can be any variable from the schedule_clean dataset.
 #' geothermal_map(color_by = "code")
-#' # However, it is recommended that color_by be set to 'code', 'system', 'spaces', or 'phase' to avoid an overcrowded legend.
+#' # However, it is recommended that color_by be set to 'code', 'system', 'spaces',
+#' # or 'phase' to avoid an overcrowded legend.
 #' }
 #' @export
 geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date = TRUE, buildings = NULL, color_by = "none") {
