@@ -18,6 +18,7 @@
 #' geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Tyler"))
 #' # 'color_by' can be any variable from the schedule_clean dataset.
 #' geothermal_map(color_by = "code")
+#' # However, it is recommended that color_by be set to 'code', 'system', 'spaces', or 'phase' to avoid an overcrowded legend.
 #' }
 #' @export
 geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date = TRUE, buildings = NULL, color_by = "none") {
@@ -69,7 +70,7 @@ geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date
     }
   else {
     vec <- smith_geothermal_sf[[color_by]]
-    color_pal <- colorFactor(palette = "Blues", domain = vec)
+    color_pal <- colorFactor(palette = viridis::viridis(dplyr::n_distinct(vec)), domain = vec)
     
       geothermal_map <- geothermal_map |> 
         addPolygons(fillColor = ~color_pal(vec),
