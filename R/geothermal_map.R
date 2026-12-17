@@ -45,13 +45,13 @@ geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date
     }
   } 
 
-  geothermal_map <- leaflet(width = "100%") |>
+ geothermal_map <- leaflet(smith_geothermal_sf, width = "100%") |>
     setView(lng = -72.6407, lat = 42.316, zoom = 15) |>
     addProviderTiles(providers$Esri.WorldGrayCanvas)
   
   if (color_by == "none") {
     geothermal_map <- geothermal_map |> 
-      addPolygons(data = smith_geothermal_sf,
+      addPolygons(
                 color = "black",
                 fillOpacity = 0.5, weight = 1,
                 popup = ~paste0(smith_geothermal_sf$RefName, "\n",
@@ -60,25 +60,22 @@ geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date
                                 smith_geothermal_sf$start, " - ", smith_geothermal_sf$end))
     }
   else {
-      smith_pal <- colorFactor(
-        palette = "Blues",
-        domain = NULL
-      )
-      print("colorFactor worked")
+    vec <- smith_geothermal_sf[[color_by]]
+    color_pal <- colorFactor(palette = "Blues", domain = vec)
+    
       geothermal_map <- geothermal_map |> 
-        addPolygons(data = smith_geothermal_sf,
-                  fillColor = ~smith_pal(smith_geothermal_sf[color_by]),
+        addPolygons(fillColor = ~color_pal(vec),
                   color = "black",
                   fillOpacity = 0.5, weight = 1,
                   popup = ~paste0(smith_geothermal_sf$RefName, "\n",
                                   smith_geothermal_sf$spaces, "\n", 
                                   smith_geothermal_sf$system, "\n",
-                                  smith_geothermal_sf$start, " - ", smith_geothermal_sf$end)) |>
-        print("addPolygons worked") |>
-        addLegend(position = "bottomleft",
-                  pal = smith_pal,
-                  values = schedule_clean[color_by],
-                  title = color_by)
+                                  smith_geothermal_sf$start, " - ", smith_geothermal_sf$end)
+                  ) |>
+        addLegend(position = "topleft",
+                 pal = color_pal,
+                 values = vec,
+                 title = color_by)
   }
   geothermal_map
 }
