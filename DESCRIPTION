@@ -16,7 +16,9 @@ Description: Provides cleaned schedule data for the Smith College
     geothermal construction project and a tool for cleaning and visualizing
     the data. The functions include scatter plots, box plots, bar charts, and histograms
     for exploring construction schedules, along with an interactive map
-    showing construction locations.
+    showing construction locations. The package exports functions bar_graph(), 
+    clean_data(), geothermal_map(), pie_chart(), and plot_schedule(), and datasets
+    schedule_clean and smith_college_sf.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -36,7 +38,8 @@ LazyData: true
 Suggests:
     testthat (>= 3.0.0),
     knitr,
-    rmarkdown
+    rmarkdown,
+    viridis
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1
