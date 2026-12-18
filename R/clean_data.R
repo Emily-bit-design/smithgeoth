@@ -20,11 +20,10 @@
 #' @importFrom rlang .data
 #' @examples
 #' \dontrun{
-#' # Import and clean the original geothermal construction schedule
 #' schedule <- clean_data(year = 2026)
-#' # Preview the cleaned dataset
 #' head(schedule)
-#' 
+#' dplyr::glimpse(schedule)
+#' }
 #' @export
 clean_data <- function(
     in_file = system.file(
