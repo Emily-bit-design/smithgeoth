@@ -22,3 +22,10 @@ A cleaned tibble containing the geothermal construction schedule.
 Imports the original geothermal construction schedule, cleans and
 reshapes the data, and returns a cleaned tibble.
 }
+\examples{
+\dontrun{
+schedule <- clean_data(year = 2026)
+head(schedule)
+dplyr::glimpse(schedule)
+}
+}

@@ -18,6 +18,12 @@
 #' @importFrom stringr str_detect str_remove str_replace str_replace_all str_squish str_to_lower
 #' @importFrom tidyr fill
 #' @importFrom rlang .data
+#' @examples
+#' \dontrun{
+#' schedule <- clean_data(year = 2026)
+#' head(schedule)
+#' dplyr::glimpse(schedule)
+#' }
 #' @export
 clean_data <- function(
     in_file = system.file(

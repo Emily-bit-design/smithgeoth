@@ -1,30 +1,32 @@
-#' @title pie_chart(): Pie chart of a categorical column
+#' @title Create a pie chart
+#'
 #' @description
-#' Draws a pie chart of category counts for a column in the cleaned
-#' geothermal schedule.
+#' Creates a pie chart showing the frequency of each category.
 #'
-#' @importFrom ggplot2 ggplot aes geom_bar coord_polar theme_void
-#' @importFrom rlang .data
+#' @param data A data frame containing the data.
+#' @param x Name of the categorical variable.
+#' @param colour Border colour of the pie chart.
 #'
-#' @param data A data frame, typically from [clean_data()].
-#' @param x Character string naming the categorical column to plot.
-#' @param ... Additional arguments passed to [ggplot2::geom_bar()].
-#'
-#' @return A `ggplot` object.
+#' @return A ggplot object.
 #'
 #' @examples
-#' \dontrun{
-#' geothermal <- clean_data()
-#' pie(geothermal, "building")
-#' }
+#' data <- data.frame(building = c("A", "A", "B", "C"))
+#' pie_chart(data, "building")
 #'
+#' @importFrom ggplot2 ggplot aes geom_bar coord_polar labs theme_void
+#' @importFrom rlang .data
 #' @export
-pie_chart <- function(data, x, ...) {
+pie_chart <- function(data, x, colour = "white") {
+  
   ggplot2::ggplot(
-    data = data,
-    mapping = ggplot2::aes(x = "", y = .data[[x]], fill = .data[[x]])
+    data,
+    ggplot2::aes(x = "", fill = .data[[x]])
   ) +
-    ggplot2::geom_bar(stat = "identity", width = 1, ...) +
+    ggplot2::geom_bar(
+      colour = colour,
+      width = 1
+    ) +
     ggplot2::coord_polar(theta = "y") +
+    ggplot2::labs(fill = x) +
     ggplot2::theme_void()
 }

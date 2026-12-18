@@ -9,20 +9,28 @@ bar(data, x, title = NULL, xlab = NULL, ylab = NULL, ...)
 \arguments{
 \item{data}{A data frame (e.g. output of \code{\link[=clean_data]{clean_data()}}).}
 
-\item{x}{Character string naming the column to plot on the x-axis.}
+\item{x}{Character string naming the categorical column to plot.}
 
 \item{title}{Optional character. Plot title. \code{NULL} (default) omits it.}
 
-\item{xlab}{Optional character. x-axis label. \code{NULL} (default) omits it.}
+\item{xlab}{Optional character. Label for the category axis. \code{NULL} (default) omits it.}
 
-\item{ylab}{Optional character. y-axis label. \code{NULL} (default) omits it.}
+\item{ylab}{Optional character. Label for the count axis. \code{NULL} (default) omits it.}
 
-\item{...}{Additional arguments passed to \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}}.}
+\item{...}{Additional arguments passed to \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}} (e.g., \code{fill = "steelblue"} for a solid color).}
 }
 \value{
 A \code{ggplot} object.
 }
 \description{
-Draws a bar chart of counts for a categorical column in the cleaned
-geothermal schedule, flipping coordinates for readability.
+Draws a horizontal bar chart of counts for a categorical column in the
+cleaned geothermal schedule. The coordinates are flipped so that category
+labels sit on the vertical axis for easier readability.
+}
+\examples{
+\dontrun{
+geothermal <- clean_data()
+bar(geothermal, "system", title = "System Types", fill = "steelblue")
+}
+
 }
