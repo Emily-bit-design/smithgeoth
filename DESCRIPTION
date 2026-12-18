@@ -12,11 +12,12 @@ Authors@R: c(
            email = "sgeoghegan@smith.edu",
            role = "ctb"))
 Maintainer: Emily Xu <exu57@smith.edu>
-Description: Provides cleaned schedule data for the Smith College
-    geothermal construction project and a tool for cleaning and visualizing
-    the data. The functions include scatter plots, box plots, bar charts, and histograms
-    for exploring construction schedules, along with an interactive map
-    showing construction locations.
+Description: Provides tools to import, clean, analyze, visualize, and map
+    Smith College geothermal construction schedule data. Includes functions
+    for cleaning and preparing construction schedule data (clean_data),
+    generating geographical maps of geothermal construction (geothermal_map),
+    creating bar charts (bar), pie charts (pie_chart), boxplots
+    (plot_schedule_box), and scatterplots (plot_schedule_scatter).
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
