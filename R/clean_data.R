@@ -18,6 +18,13 @@
 #' @importFrom stringr str_detect str_remove str_replace str_replace_all str_squish str_to_lower
 #' @importFrom tidyr fill
 #' @importFrom rlang .data
+#' @examples
+#' \dontrun{
+#' # Import and clean the original geothermal construction schedule
+#' schedule <- clean_data(year = 2026)
+#' # Preview the cleaned dataset
+#' head(schedule)
+#' 
 #' @export
 clean_data <- function(
     in_file = system.file(
