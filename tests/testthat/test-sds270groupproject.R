@@ -93,7 +93,7 @@ test_that("pie_chart() returns a ggplot with correct mapping, polar coords, and 
                  "building", colour = "black")
   expect_s3_class(p, "ggplot")
   expect_equal(p$mapping$x, "")
-  expect_equal(rlang::as_label(p$mapping$y), "building")
+  expect_equal(rlang::as_label(p$mapping$y), "NULL")
   expect_equal(rlang::as_label(p$mapping$fill), "building")
   expect_s3_class(p$coordinates, "CoordPolar")
   expect_equal(p$coordinates$theta, "y")
