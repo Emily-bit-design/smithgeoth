@@ -83,6 +83,13 @@ Use `end_date` to filter buildings by their geothermal work end dates.
 smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
+Use `buildings` to choose specific buildings, and `color_by` to color code by a variable from schedule_clean.
+
+```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Dewey", "Tyler", "Fine Arts Center", "Ford"),
+                           color_by = "code")
+```
+
 ### Graphing the Geothermal Project
 
 `plot_schedule_scatter()` plots scheduled duration against start date,
