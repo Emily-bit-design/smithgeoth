@@ -77,6 +77,7 @@ test_that("bar() keeps its structural contract and forwards ... to geom_bar()", 
   expect_silent(ggplot2::ggplot_build(p))
 })
 
+
 test_that("bar() sets title/xlab/ylab; NULL leaves them unset", {
   df  <- data.frame(system = c("A", "B"))
   p0  <- bar(df, "system")
@@ -100,3 +101,4 @@ test_that("pie_chart() returns a ggplot with correct mapping, polar coords, and 
   expect_equal(p$layers[[1]]$aes_params$colour, "black")
   expect_silent(ggplot2::ggplot_build(p))
 })
+
