@@ -4,7 +4,7 @@
 \alias{pie_chart}
 \title{pie_chart(): Pie chart of a categorical column}
 \usage{
-pie_chart(data, x, ...)
+pie_chart(data, x, y, title = NULL, ...)
 }
 \arguments{
 \item{data}{A data frame, typically from \code{\link[=clean_data]{clean_data()}}.}
