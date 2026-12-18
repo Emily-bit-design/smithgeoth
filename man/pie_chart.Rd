@@ -2,28 +2,25 @@
 % Please edit documentation in R/pie_chart.R
 \name{pie_chart}
 \alias{pie_chart}
-\title{pie_chart(): Pie chart of a categorical column}
+\title{Create a pie chart}
 \usage{
-pie_chart(data, x, ...)
+pie_chart(data, x, colour = "white")
 }
 \arguments{
-\item{data}{A data frame, typically from \code{\link[=clean_data]{clean_data()}}.}
+\item{data}{A data frame containing the data.}
 
-\item{x}{Character string naming the categorical column to plot.}
+\item{x}{Name of the categorical variable.}
 
-\item{...}{Additional arguments passed to \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}}.}
+\item{colour}{Border colour of the pie chart.}
 }
 \value{
-A \code{ggplot} object.
+A ggplot object.
 }
 \description{
-Draws a pie chart of category counts for a column in the cleaned
-geothermal schedule.
+Creates a pie chart showing the frequency of each category.
 }
 \examples{
-\dontrun{
-geothermal <- clean_data()
-pie(geothermal, "building")
-}
+data <- data.frame(building = c("A", "A", "B", "C"))
+pie_chart(data, "building")
 
 }
