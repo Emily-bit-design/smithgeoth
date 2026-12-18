@@ -7,9 +7,12 @@
 plot_schedule_box(data, building = NULL)
 }
 \arguments{
+\item{data}{A data frame with start, end, and phase columns.
+A building column is also required when filtering by building.}
+
 \item{building}{A character vector of building names to include.
 Names must match the building column exactly.
-NULL, the default, includes all buildings.}
+the default includes all buildings.}
 }
 \value{
 A ggplot graph
@@ -18,8 +21,6 @@ A ggplot graph
 Creates box plots comparing scheduled duration between Enabling
 and Final Connection. Jittered points show individual schedule
 records.
-@param data A data frame with start, end, and phase columns.
-A building column is also required when filtering by building.
 }
 \examples{
 plot_schedule_box(schedule_clean,building = "Ford")

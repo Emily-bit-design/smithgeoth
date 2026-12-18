@@ -20,18 +20,10 @@ knitr::opts_chunk$set(
 
 ## Summary
 
-`smithgeoth` provides visualization tools for exploring Smith College's
-geothermal construction schedule. The package includes functions for
-cleaning and reshaping the dataset, standardizing date formats, and
-filling in information omitted because of merged cells in the original
-spreadsheet.
+`smithgeoth` provides visualization tools for exploring Smith College's geothermal construction schedule. The package includes functions for cleaning and reshaping the dataset, standardizing date formats, and filling in information omitted because of merged cells in the original spreadsheet.
 
-The package also includes graphing and mapping functions. The graphing
-functions visualize the relationship between scheduled start dates and
-durations, compare durations across construction phases, and show the
-distribution of construction types through pie charts and bar graphs.
-The mapping function creates an interactive map of campus buildings
-and geothermal construction information.
+The package also includes graphing and mapping functions. The graphing functions visualize the relationship between scheduled start dates and durations, compare durations across construction phases, and show the distribution of construction types through pie charts and bar graphs.
+The mapping function creates an interactive map of campus buildings and geothermal construction information.
 
 ## Installation
 
@@ -61,7 +53,7 @@ library(smithgeoth)
 - `clean_data()`: imports, cleans, and reshapes the original construction
   schedule.
 - `geothermal_map()`: creates an interactive map of construction locations,
-  with options to filter by end date and include or exclude missing end dates.
+  with options to filter by end date.
 - `bar()`: creates a bar chart of counts for a selected categorical column.
 - `pie_chart()`: creates a polar-coordinate chart for a selected column.
 - `plot_schedule_scatter()`: plots scheduled duration against start date,

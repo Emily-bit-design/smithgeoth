@@ -3,11 +3,11 @@
 #' Creates box plots comparing scheduled duration between Enabling
 #' and Final Connection. Jittered points show individual schedule
 #' records.
-#'  @param data A data frame with start, end, and phase columns.
+#' @param data A data frame with start, end, and phase columns.
 #'   A building column is also required when filtering by building.
 #' @param building A character vector of building names to include.
 #'   Names must match the building column exactly.
-#'   NULL, the default, includes all buildings.
+#'   the default includes all buildings.
 #' @return A ggplot graph
 #' @examples
 #' plot_schedule_box(schedule_clean,building = "Ford")
