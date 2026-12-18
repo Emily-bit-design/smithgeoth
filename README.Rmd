@@ -16,6 +16,7 @@ knitr::opts_chunk$set(
 # smithgeoth
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/Emily-bit-design/sds270groupproject/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Emily-bit-design/sds270groupproject/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Summary
@@ -69,25 +70,17 @@ library(smithgeoth)
 ### Mapping the Geothermal Project
 
 `geothermal_map()` creates an interactive map of the geothermal project.
-By default, it includes all buildings.
+By default, it includes all buildings. The README displays static
+previews; run the code in R to use the interactive maps.
 
-```r
-geothermal_map()
+```{r campus-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+smithgeoth::geothermal_map()
 ```
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
-```r
-geothermal_map(end_date = "2026-02-27")
-```
-
-Buildings with missing end dates are included by default. To exclude them:
-
-```r
-geothermal_map(
-  end_date = "2026-02-27",
-  include_na_end_date = FALSE
-)
+```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
 ### Graphing the Geothermal Project
@@ -95,16 +88,17 @@ geothermal_map(
 `plot_schedule_scatter()` plots scheduled duration against start date,
 with a separate linear trend line for each construction phase.
 
-```r
-plot_schedule_scatter(schedule_clean)
+```{r scatter-plot, eval=TRUE, include=TRUE, fig.show='asis', fig.path='man/figures/README-', fig.width=8, fig.height=5}
+smithgeoth::plot_schedule_scatter(smithgeoth::schedule_clean)
 ```
 
 `plot_schedule_box()` compares scheduled durations across construction
 phases using box plots and jittered points.
 
-```r
-plot_schedule_box(schedule_clean)
+```{r box-plot, eval=TRUE, include=TRUE, fig.show='asis', fig.path='man/figures/README-', fig.width=8, fig.height=5}
+smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 ```
+
 
 ## Contributors
 
