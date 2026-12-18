@@ -8,7 +8,7 @@ output: github_document
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.path = "man/figures/README-",
+  fig.path = "inst/figures/README-",
   out.width = "100%"
 )
 ```
@@ -81,19 +81,19 @@ A preview of the cleaned construction schedule is shown below.
 By default, it includes all buildings. The README displays static
 previews; run the code in R to use the interactive maps.
 
-```{r campus-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+```{r campus-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='inst/figures/README-'}
 smithgeoth::geothermal_map()
 ```
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
-```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='inst/figures/README-'}
 smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
 Use `buildings` to choose specific buildings, and `color_by` to color code by a variable from schedule_clean.
 
-```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+```{r buildings-code-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='inst/figures/README-'}
 smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Dewey", "Tyler", "Fine Arts Center", "Ford"),
                            color_by = "code")
 ```
