@@ -17,7 +17,7 @@ A data frame with 144 rows and 12 columns:
 \item{plans_received}{If and when plans were received}
 \item{plans_distributed}{If and when plans were distributed}
 \item{phase}{Enabling or final conversion}
-\item{start, end}{Start and end dates (planned or actual?)}
+\item{start, end}{Start and end dates}
 \item{date_note}{Any notes about the dates}
 \item{comment}{Miscellaneous information}
 ...
