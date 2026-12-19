@@ -37,15 +37,15 @@ Imports:
     stringr,
     tidyr,
     sf,
-    leaflet
+    leaflet,
+    viridis
 Depends: 
     R (>= 3.5)
 LazyData: true
 Suggests:
     testthat (>= 3.0.0),
     knitr,
-    rmarkdown,
-    viridis
+    rmarkdown
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

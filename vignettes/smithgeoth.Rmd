@@ -17,6 +17,7 @@ knitr::opts_chunk$set(
 ```{r setup}
 library(smithgeoth)
 ```
+
 ## Exploring construction schedules for selected buildings
 
 Construction schedules contain multiple records for each building, covering different phases and dates of work. This case study uses `smithgeoth` to explore the scheduled work for Ford and Haven.
@@ -98,14 +99,14 @@ smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "
 
 
 ### Graphing the Geothermal Project
-bar() plots bar graph for Smith geothermal data. There’s no default input, users need to input data from the clean_data
+bar() plots bar graph for Smith geothermal data. There’s no default input, users need to input schedule_clean.
 ```{r}
-#bar()
+bar(schedule_clean, "system", title = "System Types", fill = "steelblue")
 ```
 
 
 pie_chart () draws a pie chart of category counts for a column in the cleaned geothermal schedule. There’s no default input, users need to input data from the clean_data
 ```{r}
-#pie_chart()
+pie_chart(schedule_clean, "system")
 ```
 
