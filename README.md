@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/Emily-bit-design/sds270groupproject/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Emily-bit-design/sds270groupproject/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Summary
@@ -31,12 +32,6 @@ You can install the development version of `smithgeoth` from GitHub:
 # install.packages("remotes")
 
 remotes::install_github("Emily-bit-design/smithgeoth")
-```
-
-Then load the package:
-
-``` r
-library(smithgeoth)
 ```
 
 ## Data Sets Included
@@ -71,7 +66,7 @@ library(smithgeoth)
 A preview of the cleaned construction schedule is shown below.
 
 <figure>
-<img src="man/figures/schedule-clean-preview.png"
+<img src="inst/figures/schedule-clean-preview.png"
 alt="Preview of the cleaned construction schedule" />
 <figcaption aria-hidden="true">Preview of the cleaned construction
 schedule</figcaption>
@@ -87,7 +82,7 @@ previews; run the code in R to use the interactive maps.
 smithgeoth::geothermal_map()
 ```
 
-<img src="man/figures/README-campus-map-1.png" alt="" width="100%" />
+<img src="inst/figures/README-campus-map-1.png" alt="" width="100%" />
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
@@ -95,7 +90,17 @@ Use `end_date` to filter buildings by their geothermal work end dates.
 smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
-<img src="man/figures/README-filtered-map-1.png" alt="" width="100%" />
+<img src="inst/figures/README-filtered-map-1.png" alt="" width="100%" />
+
+Use `buildings` to choose specific buildings, and `color_by` to color
+code by a variable from schedule_clean.
+
+``` r
+smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Dewey", "Tyler", "Fine Arts Center", "Ford"),
+                           color_by = "code")
+```
+
+<img src="inst/figures/README-buildings-code-map-1.png" alt="" width="100%" />
 
 ### Graphing the Geothermal Project
 
@@ -106,7 +111,7 @@ with a separate linear trend line for each construction phase.
 smithgeoth::plot_schedule_scatter(smithgeoth::schedule_clean)
 ```
 
-<img src="man/figures/README-scatter-plot-1.png" alt="" width="100%" />
+<img src="inst/figures/README-scatter-plot-1.png" alt="" width="100%" />
 
 To show records for one building, use the `building` argument:
 
@@ -117,7 +122,7 @@ smithgeoth::plot_schedule_scatter(
 )
 ```
 
-<img src="man/figures/README-scatter-ford-1.png" alt="" width="100%" />
+<img src="inst/figures/README-scatter-ford-1.png" alt="" width="100%" />
 
 `plot_schedule_box()` compares scheduled durations across construction
 phases using box plots and jittered points.
@@ -126,7 +131,7 @@ phases using box plots and jittered points.
 smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 ```
 
-<img src="man/figures/README-box-plot-1.png" alt="" width="100%" />
+<img src="inst/figures/README-box-plot-1.png" alt="" width="100%" />
 
 To show the box plot for one building:
 
@@ -137,7 +142,7 @@ smithgeoth::plot_schedule_box(
 )
 ```
 
-<img src="man/figures/README-box-ford-1.png" alt="" width="100%" />
+<img src="inst/figures/README-box-ford-1.png" alt="" width="100%" />
 
 Building names must match the data exactly. Omit `building` to include
 all buildings, or use `building = c("Ford", "Haven")` to include both.
