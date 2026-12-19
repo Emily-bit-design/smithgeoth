@@ -27,7 +27,6 @@ An interactive map of the Smith College Geothermal Project
 A function that creates an interactive map of the Smith Geothermal Project.
 }
 \examples{
-\dontrun{
 geothermal_map()
 geothermal_map(end_date = "2026-02-27")
 geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
@@ -39,5 +38,4 @@ geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Tyler"))
 geothermal_map(color_by = "code")
 # However, it is recommended that color_by be set to 'code', 'system', 'spaces',
 # or 'phase' to avoid an overcrowded legend.
-}
 }
