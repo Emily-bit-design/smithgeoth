@@ -1,0 +1,112 @@
+---
+title: "smithgeoth"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{smithgeoth}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(smithgeoth)
+```
+
+## Exploring construction schedules for selected buildings
+
+Construction schedules contain multiple records for each building, covering different phases and dates of work. This case study uses `smithgeoth` to explore the scheduled work for Ford and Haven.
+
+The examples use `schedule_clean`, the cleaned construction schedule, and `smith_college_sf`, the campus building spatial data. Durations are calculated as end date minus start date in calendar days. These are scheduled intervals, so they do not measure actual completion times
+or construction efficiency.
+
+
+## Comparing scheduled durations between phases
+
+We use `plot_schedule_box()` to compare scheduled duration between Enabling and Final Connection for Ford. The `building` argument filters the data within the function.
+
+```{r}
+plot_schedule_box(schedule_clean, building = "Ford")
+```
+
+Each point represents one schedule record. The line inside each box marks the median, and the box shows the middle 50% of scheduled durations. The jittered points display individual records.
+
+We can examine Haven by changing the building name:
+
+```{r}
+plot_schedule_box(schedule_clean, building = "Haven")
+```
+
+The functions also accept multiple building names:
+
+```{r}
+plot_schedule_box(schedule_clean,building = c("Ford", "Haven"))
+```
+
+
+## Examining start dates and scheduled durations
+
+We use `plot_schedule_scatter()` to examine the relationship between scheduled start dates and durations for Ford.
+
+```{r}
+plot_schedule_scatter(schedule_clean, building = "Ford")
+```
+
+Each point represents one schedule record. Colors distinguish the construction phases, and a separate linear trend line summarizes the relationship within each phase.
+
+The same function can display records for Haven:
+
+```{r}
+plot_schedule_scatter(schedule_clean, building = "Haven")
+```
+
+For buildings with few records, individual observations can strongly influence the fitted lines. These lines describe patterns in the schedule and do not establish a causal relationship.
+
+The functions also accept multiple building names:
+
+```{r}
+plot_schedule_scatter(schedule_clean,building = c("Ford", "Haven"))
+```
+
+
+### Mapping the Geothermal Project
+geothermal_map creates an interactive map of the geothermal project. By default, it includes all buildings.
+```{r}
+geothermal_map()
+```
+
+It can also map buildings only up to a specific end date for geothermal work.
+```{r}
+geothermal_map(end_date = "2026-02-27")
+```
+
+Some buildings do not have dates listed, and these are included by default, unless specified otherwise.
+```{r}
+geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
+```
+
+Use `buildings` to choose specific buildings, and `color_by` to color code by a variable from schedule_clean.
+
+```{r}
+smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Dewey", "Tyler", "Fine Arts Center", "Ford"),
+                           color_by = "code")
+```
+
+
+### Graphing the Geothermal Project
+bar() plots bar graph for Smith geothermal data. There’s no default input, users need to input schedule_clean.
+```{r}
+bar(schedule_clean, "system", title = "System Types", fill = "steelblue")
+```
+
+
+pie_chart () draws a pie chart of category counts for a column in the cleaned geothermal schedule. There’s no default input, users need to input data from the clean_data
+```{r}
+pie_chart(schedule_clean, "system")
+```
+

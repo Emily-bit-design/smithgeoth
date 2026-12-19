@@ -12,9 +12,9 @@
 
 `smithgeoth` provides visualization tools for exploring Smith College’s
 geothermal construction schedule. The package includes functions for
-cleaning the dataset by removing rows with missing values, standardizing
-date formats, and filling in information omitted because of merged cells
-in the original spreadsheet.
+cleaning and reshaping the dataset, standardizing date formats, and
+filling in information omitted because of merged cells in the original
+spreadsheet.
 
 The package also includes graphing and mapping functions. The graphing
 functions visualize the relationship between scheduled start dates and
@@ -34,12 +34,6 @@ You can install the development version of `smithgeoth` from GitHub:
 remotes::install_github("Emily-bit-design/smithgeoth")
 ```
 
-Then load the package:
-
-``` r
-library(smithgeoth)
-```
-
 ## Data Sets Included
 
 - `schedule_clean`: cleaned construction schedule data for the Smith
@@ -47,15 +41,36 @@ library(smithgeoth)
 - `smith_college_sf`: an sf spatial data object containing campus
   building geometries.
 
-## Basic Usage
+## Functions Included
 
-``` r
-library(smithgeoth)
-```
+- `clean_data()`: imports, cleans, and reshapes the original
+  construction schedule.
+- `geothermal_map()`: creates an interactive map of construction
+  locations, with options to filter by end date.
+- `bar()`: creates a bar chart of counts for a selected categorical
+  column.
+- `pie_chart()`: creates a polar-coordinate chart for a selected column.
+- `plot_schedule_scatter()`: plots scheduled duration against start
+  date, with separate linear trend lines by construction phase and an
+  optional building filter.
+- `plot_schedule_box()`: compares scheduled durations across
+  construction phases using box plots and jittered points, with an
+  optional building filter.
+
+## Basic Usage
 
 ### Data Cleaning
 
 `clean_data()` creates the cleaned construction schedule.
+
+A preview of the cleaned construction schedule is shown below.
+
+<figure>
+<img src="inst/figures/schedule-clean-preview.png"
+alt="Preview of the cleaned construction schedule" />
+<figcaption aria-hidden="true">Preview of the cleaned construction
+schedule</figcaption>
+</figure>
 
 ### Mapping the Geothermal Project
 
@@ -67,7 +82,7 @@ previews; run the code in R to use the interactive maps.
 smithgeoth::geothermal_map()
 ```
 
-<img src="man/figures/README-campus-map-1.png" alt="" width="100%" />
+<img src="inst/figures/README-campus-map-1.png" alt="" width="100%" />
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
@@ -75,7 +90,17 @@ Use `end_date` to filter buildings by their geothermal work end dates.
 smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
-<img src="man/figures/README-filtered-map-1.png" alt="" width="100%" />
+<img src="inst/figures/README-filtered-map-1.png" alt="" width="100%" />
+
+Use `buildings` to choose specific buildings, and `color_by` to color
+code by a variable from schedule_clean.
+
+``` r
+smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Dewey", "Tyler", "Fine Arts Center", "Ford"),
+                           color_by = "code")
+```
+
+<img src="inst/figures/README-buildings-code-map-1.png" alt="" width="100%" />
 
 ### Graphing the Geothermal Project
 
@@ -86,7 +111,18 @@ with a separate linear trend line for each construction phase.
 smithgeoth::plot_schedule_scatter(smithgeoth::schedule_clean)
 ```
 
-<img src="man/figures/README-scatter-plot-1.png" alt="" width="100%" />
+<img src="inst/figures/README-scatter-plot-1.png" alt="" width="100%" />
+
+To show records for one building, use the `building` argument:
+
+``` r
+smithgeoth::plot_schedule_scatter(
+  smithgeoth::schedule_clean,
+  building = "Ford"
+)
+```
+
+<img src="inst/figures/README-scatter-ford-1.png" alt="" width="100%" />
 
 `plot_schedule_box()` compares scheduled durations across construction
 phases using box plots and jittered points.
@@ -95,7 +131,21 @@ phases using box plots and jittered points.
 smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 ```
 
-<img src="man/figures/README-box-plot-1.png" alt="" width="100%" />
+<img src="inst/figures/README-box-plot-1.png" alt="" width="100%" />
+
+To show the box plot for one building:
+
+``` r
+smithgeoth::plot_schedule_box(
+  smithgeoth::schedule_clean,
+  building = "Ford"
+)
+```
+
+<img src="inst/figures/README-box-ford-1.png" alt="" width="100%" />
+
+Building names must match the data exactly. Omit `building` to include
+all buildings, or use `building = c("Ford", "Haven")` to include both.
 
 ## Contributors
 

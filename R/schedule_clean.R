@@ -1,6 +1,6 @@
 #' Smith College Geothermal Project Schedule
 #'
-#' A cleaned version of data about the schedule of renovations for the Smith College Geothermal Project. The data include names of buildings, systems to be installed, dates of installation, duration, and more construction details. 
+#' A cleaned version of data about the schedule of renovations for the Smith College Geothermal Project. The data include names of buildings, systems to be installed, dates of installation, duration, and more construction details. Incomplete, mainly includes central campus. 
 #'
 #' @format ## `schedule_clean`
 #' A data frame with 144 rows and 12 columns:
@@ -13,7 +13,7 @@
 #'   \item{plans_received}{If and when plans were received}
 #'   \item{plans_distributed}{If and when plans were distributed}
 #'   \item{phase}{Enabling or final conversion}
-#'   \item{start, end}{Start and end dates (planned or actual?)}
+#'   \item{start, end}{Start and end dates}
 #'   \item{date_note}{Any notes about the dates}
 #'   \item{comment}{Miscellaneous information}
 #'   ...

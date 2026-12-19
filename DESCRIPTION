@@ -12,12 +12,19 @@ Authors@R: c(
            email = "sgeoghegan@smith.edu",
            role = "ctb"))
 Maintainer: Emily Xu <exu57@smith.edu>
-Description: Provides tools to import, clean, analyze, visualize, and map
-    Smith College geothermal construction schedule data. Includes functions
-    for cleaning and preparing construction schedule data (clean_data),
-    generating geographical maps of geothermal construction (geothermal_map),
-    creating bar charts (bar), pie charts (pie_chart), boxplots
-    (plot_schedule_box), and scatterplots (plot_schedule_scatter).
+Description: Provides cleaned schedule data and visualization tools for
+    the Smith College geothermal construction project. The clean_data()
+    function imports, cleans, and reshapes the original schedule,
+    standardizes dates, fills information from merged spreadsheet cells,
+    and exports the cleaned data. The geothermal_map() function creates
+    an interactive map with construction details and options to filter
+    records by end date, building, and color code by a chosen variable. The bar() 
+    function displays category counts for user selected columns. The pie_chart() 
+    function creates a ditribution chart for user selected columns. The 
+    plot_schedule_scatter() function plots scheduled duration against start date 
+    with a separate linear trend line for each construction phase. The 
+    plot_schedule_box() function compares scheduled durations across phases using
+    box plots and jittered points.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -30,7 +37,8 @@ Imports:
     stringr,
     tidyr,
     sf,
-    leaflet
+    leaflet,
+    viridis
 Depends: 
     R (>= 3.5)
 LazyData: true

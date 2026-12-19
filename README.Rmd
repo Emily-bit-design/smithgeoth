@@ -8,7 +8,8 @@ output: github_document
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.path = "man/figures/README-",
+  fig.path = "inst/figures/README-",
+  webshot = "webshot2",
   out.width = "100%"
 )
 ```
@@ -21,18 +22,10 @@ knitr::opts_chunk$set(
 
 ## Summary
 
-`smithgeoth` provides visualization tools for exploring Smith College's
-geothermal construction schedule. The package includes functions for
-cleaning the dataset by removing rows with missing values, standardizing
-date formats, and filling in information omitted because of merged cells
-in the original spreadsheet.
+`smithgeoth` provides visualization tools for exploring Smith College's geothermal construction schedule. The package is intended for members of the Smith community (or anyone else) who is curious about the Smith Geothermal project. The package includes functions for cleaning and reshaping the schedule dataset, standardizing date formats, and filling in information omitted because of merged cells in the original spreadsheet. This data was sourced from the Smith Geothermal Project website.
 
-The package also includes graphing and mapping functions. The graphing
-functions visualize the relationship between scheduled start dates and
-durations, compare durations across construction phases, and show the
-distribution of construction types through pie charts and bar graphs.
-The mapping function creates an interactive map of campus buildings
-and geothermal construction information.
+The package also includes graphing and mapping functions. The graphing functions visualize the relationship between scheduled start dates and durations, compare durations across construction phases, and show the distribution of construction types through pie charts and bar graphs.
+The mapping function creates an interactive map of campus buildings and geothermal construction information.
 
 ## Installation
 
@@ -45,27 +38,38 @@ You can install the development version of `smithgeoth` from GitHub:
 remotes::install_github("Emily-bit-design/smithgeoth")
 ```
 
-Then load the package:
-
-```{r, eval=FALSE}
-library(smithgeoth)
-```
 ## Data Sets Included
 
 - `schedule_clean`: cleaned construction schedule data for the Smith
   College Geothermal Project.
 - `smith_college_sf`: an sf spatial data object containing campus building
   geometries.
+  
+## Functions Included
+
+- `clean_data()`: imports, cleans, and reshapes the original construction
+  schedule.
+- `geothermal_map()`: creates an interactive map of construction locations,
+  with options to filter by end date.
+- `bar()`: creates a bar chart of counts for a selected categorical column.
+- `pie_chart()`: creates a polar-coordinate chart for a selected column.
+- `plot_schedule_scatter()`: plots scheduled duration against start date,
+  with separate linear trend lines by construction phase and an optional
+  building filter.
+- `plot_schedule_box()`: compares scheduled durations across construction
+  phases using box plots and jittered points, with an optional building filter.
+
 
 ## Basic Usage
-
-```r
-library(smithgeoth)
-```
 
 ### Data Cleaning
 
 `clean_data()` creates the cleaned construction schedule.
+
+A preview of the cleaned construction schedule is shown below.
+
+![Preview of the cleaned construction schedule](inst/figures/schedule-clean-preview.png)
+
 
 ### Mapping the Geothermal Project
 
@@ -73,14 +77,21 @@ library(smithgeoth)
 By default, it includes all buildings. The README displays static
 previews; run the code in R to use the interactive maps.
 
-```{r campus-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+```{r campus-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='inst/figures/README-'}
 smithgeoth::geothermal_map()
 ```
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
-```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='man/figures/README-'}
+```{r filtered-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='inst/figures/README-'}
 smithgeoth::geothermal_map(end_date = "2026-02-27")
+```
+
+Use `buildings` to choose specific buildings, and `color_by` to color code by a variable from schedule_clean.
+
+```{r buildings-code-map, screenshot.force=TRUE, eval=TRUE, include=TRUE, fig.path='inst/figures/README-'}
+smithgeoth::geothermal_map(buildings = c("Campus Center", "Lyman Plant House", "Dewey", "Tyler", "Fine Arts Center", "Ford"),
+                           color_by = "code")
 ```
 
 ### Graphing the Geothermal Project
@@ -88,14 +99,23 @@ smithgeoth::geothermal_map(end_date = "2026-02-27")
 `plot_schedule_scatter()` plots scheduled duration against start date,
 with a separate linear trend line for each construction phase.
 
-```{r scatter-plot, eval=TRUE, include=TRUE, fig.show='asis', fig.path='man/figures/README-', fig.width=8, fig.height=5}
+```{r scatter-plot, fig.width=8, fig.height=5}
 smithgeoth::plot_schedule_scatter(smithgeoth::schedule_clean)
+```
+
+To show records for one building, use the `building` argument:
+
+```{r scatter-ford, fig.width=8, fig.height=5}
+smithgeoth::plot_schedule_scatter(
+  smithgeoth::schedule_clean,
+  building = "Ford"
+)
 ```
 
 `plot_schedule_box()` compares scheduled durations across construction
 phases using box plots and jittered points.
 
-```{r box-plot, eval=TRUE, include=TRUE, fig.show='asis', fig.path='man/figures/README-', fig.width=8, fig.height=5}
+```{r box-plot, fig.width=8, fig.height=5}
 smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 ```
 
