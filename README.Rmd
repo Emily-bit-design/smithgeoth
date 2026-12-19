@@ -37,11 +37,6 @@ You can install the development version of `smithgeoth` from GitHub:
 remotes::install_github("Emily-bit-design/smithgeoth")
 ```
 
-Then load the package:
-
-```{r, eval=FALSE}
-library(smithgeoth)
-```
 ## Data Sets Included
 
 - `schedule_clean`: cleaned construction schedule data for the Smith
@@ -72,7 +67,7 @@ library(smithgeoth)
 
 A preview of the cleaned construction schedule is shown below.
 
-![Preview of the cleaned construction schedule](man/figures/schedule-clean-preview.png)
+![Preview of the cleaned construction schedule](inst/figures/schedule-clean-preview.png)
 
 
 ### Mapping the Geothermal Project
