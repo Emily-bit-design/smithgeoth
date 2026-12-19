@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/Emily-bit-design/sds270groupproject/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Emily-bit-design/sds270groupproject/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Summary
