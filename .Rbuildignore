@@ -10,4 +10,4 @@
 ^Meta$
 ^.*\.Rproj$
 ^\.Rproj\.user$
-^\.github
+^\.github$
