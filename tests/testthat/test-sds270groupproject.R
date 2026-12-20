@@ -104,6 +104,7 @@ test_that("pie_chart() returns a ggplot with correct mapping and polar coordinat
   expect_equal(p$coordinates$theta, "y")
 })
 
+
 test_that("pie_chart() applies the specified border colour and builds successfully", {
   p <- pie_chart(
     data.frame(building = c("A", "A", "B", "C")),
