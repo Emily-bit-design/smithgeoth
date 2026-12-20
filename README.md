@@ -11,10 +11,13 @@
 ## Summary
 
 `smithgeoth` provides visualization tools for exploring Smith College’s
-geothermal construction schedule. The package includes functions for
-cleaning and reshaping the dataset, standardizing date formats, and
-filling in information omitted because of merged cells in the original
-spreadsheet.
+geothermal construction schedule. The package is intended for members of
+the Smith community (or anyone else) who is curious about the Smith
+Geothermal project. The package includes functions for cleaning and
+reshaping the schedule dataset, standardizing date formats, and filling
+in information omitted because of merged cells in the original
+spreadsheet. This data was sourced from the Smith Geothermal Project
+website.
 
 The package also includes graphing and mapping functions. The graphing
 functions visualize the relationship between scheduled start dates and
@@ -133,19 +136,36 @@ smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 
 <img src="inst/figures/README-box-plot-1.png" alt="" width="100%" />
 
-To show the box plot for one building:
+`bar()` creates a horizontal bar chart showing the frequency of
+observations across categories. It can be used to visualize the
+distribution of geothermal construction projects by building, system, or
+other categorical variables.
 
 ``` r
-smithgeoth::plot_schedule_box(
+smithgeoth::bar(
   smithgeoth::schedule_clean,
-  building = "Ford"
+  x = "building",
+  title = "Geothermal Construction by Building",
+  xlab = "Number of Projects",
+  ylab = "Building"
 )
 ```
 
-<img src="inst/figures/README-box-ford-1.png" alt="" width="100%" />
+<img src="inst/figures/README-bar-chart-1.png" alt="" width="100%" />
 
-Building names must match the data exactly. Omit `building` to include
-all buildings, or use `building = c("Ford", "Haven")` to include both.
+`pie_chart()` creates a pie chart showing the proportion of observations
+belonging to each category. It can be used to compare the distribution
+of geothermal construction projects across buildings or construction
+phases.
+
+``` r
+smithgeoth::pie_chart(
+  smithgeoth::schedule_clean,
+  x = "phase"
+)
+```
+
+<img src="inst/figures/README-pie-chart-1.png" alt="" width="100%" />
 
 ## Contributors
 
