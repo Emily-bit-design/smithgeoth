@@ -89,16 +89,32 @@ test_that("bar() sets title/xlab/ylab; NULL leaves them unset", {
 })
 
 
-test_that("pie_chart() returns a ggplot with correct mapping, polar coords, and ...", {
-  p <- pie_chart(data.frame(building = c("A", "A", "B", "C")),
-                 "building", colour = "black")
+test_that("pie_chart() returns a ggplot with correct mapping and polar coordinates", {
+  p <- pie_chart(
+    data.frame(building = c("A", "A", "B", "C")),
+    "building",
+    colour = "black"
+  )
+  
   expect_s3_class(p, "ggplot")
   expect_equal(p$mapping$x, "")
   expect_equal(rlang::as_label(p$mapping$y), "NULL")
   expect_equal(rlang::as_label(p$mapping$fill), "building")
   expect_s3_class(p$coordinates, "CoordPolar")
   expect_equal(p$coordinates$theta, "y")
+})
+
+
+test_that("pie_chart() applies the specified border colour and builds successfully", {
+  p <- pie_chart(
+    data.frame(building = c("A", "A", "B", "C")),
+    "building",
+    colour = "black"
+  )
+  
   expect_equal(p$layers[[1]]$aes_params$colour, "black")
   expect_silent(ggplot2::ggplot_build(p))
 })
+
+
 
