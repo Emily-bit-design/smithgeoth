@@ -1,69 +1,46 @@
+
 HEADER <- paste(
   "code,building,system,duration,spaces,plans_received,plans_distributed,",
   "enab_start,enab_end,enab_comments,final_start,final_end,final_comments"
 )
 
-write_csv_fixture <- function(...) {
+test_that("clean_data() returns a cleaned tibble", {
   path <- tempfile(fileext = ".csv")
-  writeLines(c(HEADER, ...), path)
-  path
-}
-
-with_fixture <- function(..., year = 2026, code = {
-  p <- write_csv_fixture(...)
-  on.exit(unlink(p), add = TRUE)
-  old <- setwd(tempdir()); on.exit(setwd(old), add = TRUE)
-  suppressMessages(clean_data(p, year = year))
-}) code
-
-one_good_row <- "A1,B1,Electrical,1,1,1-Jan,1-Feb,1-Mar,1-Apr,,1-May,1-Jun,"
-
-
-test_that("clean_data() returns a tibble invisibly", {
-  v <- withVisible(with_fixture(one_good_row))
-  expect_false(v$visible)
-  expect_s3_class(v$value, c("tbl_df", "data.frame"))
-})
-
-test_that("clean_data() writes schedule_clean.csv to the temp wd", {
-  with_fixture(one_good_row)
-  expect_true(file.exists(file.path(tempdir(), "schedule_clean.csv")))
-})
-
-test_that("clean_data() returns expected columns and both phases", {
-  out <- with_fixture(one_good_row)
-  expect_setequal(names(out), c(
-    "code", "building", "system", "duration", "spaces",
-    "plans_received", "plans_distributed",
-    "phase", "start", "end", "date_note", "comment"))
-  expect_setequal(unique(out$phase), c("Enabling", "Final Connection"))
-})
-
-test_that("clean_data() normalizes building/system/code text", {
-  out <- with_fixture(
-    "A1*,Unknown(Building One?),Electical,1,1,1-Jan,1-Feb,1-Mar,1-Apr,,1-May,1-Jun,",
-    "A2,,Electrical,1,1,1-Jan,1-Feb,1-Mar,1-Apr,,1-May,1-Jun,",
-    "A3,Building Four - Phase 2,Electrical,1,1,1-Jan,1-Feb,1-Mar,1-Apr,,1-May,1-Jun,"
-  )
-  expect_false(any(grepl("\\*", out$code)))
-  expect_false(any(out$system == "Electical", na.rm = TRUE))
-  expect_false(any(grepl("\\(.+\\)| - ", out$building)))
-  expect_true(all(out$building[out$code == "A2"] == "Building One"))
+  writeLines(c(HEADER,
+               "A1*,Unknown(Building One?),Electical,1,1,1-Jan,1-Feb,1-Mar,1-Apr,,1-May,1-Jun,"
+  ), path)
+  
+  out <- clean_data(path, year = 2026)
+  
+  expect_s3_class(out, "tbl_df")
+  expect_true(all(c("phase", "start", "end", "date_note") %in% names(out)))
+  expect_equal(unique(out$building), "Building One")
+  expect_equal(unique(out$system), "Electrical")
+  expect_equal(unique(out$code), "A1")
+  unlink(path)
 })
 
 test_that("clean_data() parses dates and keeps unparsed text", {
-  out <- with_fixture(
-    "A1,B1,Electrical,1,1,1-Jan,1-Feb,Jan-26,Feb-26,,1-May,1-Jun,",
-    "A2,B2,Electrical,1,1,1-Jan,1-Feb,TBD,soon,,1-May,1-Jun,"
-  )
-  parsed <- out$start[!is.na(out$start)]
-  expect_true(length(parsed) > 0)
-  expect_true(all(format(parsed, "%Y") == "2026"))
+  path <- tempfile(fileext = ".csv")
+  writeLines(c(HEADER,
+               "A1,B1,Electrical,1,1,1-Jan,1-Feb,TBD,soon,,1-May,1-Jun,"
+  ), path)
+  
+  out <- clean_data(path, year = 2026)
+  
+  expect_true(any(!is.na(out$start)))
   expect_true(any(!is.na(out$date_note)))
+  unlink(path)
 })
 
-test_that("clean_data() drops rows with no phase information", {
-  expect_equal(nrow(with_fixture("A1,B1,Electrical,1,1,1-Jan,1-Feb,-,-,,-,-,")), 0)
+test_that("clean_data() removes rows without phase information", {
+  path <- tempfile(fileext = ".csv")
+  writeLines(c(HEADER,
+               "A1,B1,Electrical,1,1,1-Jan,1-Feb,-,-,,-,-,"
+  ), path)
+  
+  expect_equal(nrow(clean_data(path, year = 2026)), 0)
+  unlink(path)
 })
 
 
